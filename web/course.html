@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>课程视频合成 · LiveTalking</title>
+    <link rel="stylesheet" href="/course.css">
+    <script src="/course.js" defer></script>
+</head>
+<body>
+    <header><nav><a href="/index.html" class="brand">LiveTalking</a><a href="/index.html">返回工作台 ↗</a></nav></header>
+    <main>
+        <h1>课程视频合成</h1>
+        <div class="workspace">
+            <section class="preview card" aria-labelledby="previewHeading">
+                <div class="card-heading"><h2 id="previewHeading">合成预览</h2><span id="dimensions"></span></div>
+                <div class="monitor">
+                    <div class="stage" id="stage">
+                        <video id="courseVideo" playsinline preload="auto" hidden></video>
+                        <div id="avatarBox" tabindex="0" role="group" aria-label="数字人画面，可拖动或按方向键移动" hidden>
+                            <video id="avatarVideo" muted playsinline preload="auto"></video>
+                            <span id="resizeGrip" title="拖动调整数字人大小" aria-hidden="true">⤡</span>
+                        </div>
+                        <div class="placeholder" id="placeholder"><span class="film-icon" aria-hidden="true">▶</span><span id="placeholderText">选择课程 MP4 后预览</span></div>
+                    </div>
+                </div>
+                <div class="transport">
+                    <button type="button" id="play" disabled>播放</button>
+                    <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="预览进度" disabled>
+                    <output id="time">0:00 / 0:00</output>
+                </div>
+            </section>
+            <aside class="tools card">
+                <section>
+                    <h2>课程文件</h2>
+                    <p>选择带讲解的 MP4，系统将用原声驱动数字人口型。</p>
+                    <label class="choose" for="file"><span aria-hidden="true">＋</span> 选择课程 MP4<input id="file" type="file" accept="video/mp4,.mp4"></label>
+                    <div id="fileName" class="filename" hidden></div>
+                    <div id="status" role="status" aria-live="polite"></div>
+                    <progress id="progress" max="100" aria-label="处理进度" hidden></progress>
+                </section>
+                <section>
+                    <h2>数字人布局</h2>
+                    <p>拖动人物调整位置，拖动左上角或使用滑块缩放。</p>
+                    <div class="size-label"><label for="size">画面宽度占比</label><output id="sizeValue" for="size">—</output></div>
+                    <input type="range" id="size" min="1" max="100" step="0.1" value="22" disabled>
+                    <button type="button" id="reset" class="text-button" disabled>恢复右下角布局</button>
+                </section>
+                <section class="export-section">
+                    <button type="button" id="export" class="primary" disabled>导出合成 MP4</button>
+                    <a id="download" download hidden>下载合成视频</a>
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

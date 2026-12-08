@@ -1,0 +1,31 @@
+# Updated for dv365-LiveTalking local environments and course media.
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+build/
+*.egg-info/
+*.so
+*.mp4
+/temp*.aac
+
+tmp*
+trial*/
+
+/data/*
+!/data/custom_config.json
+!/data/avatars/
+/data/avatars/*
+!/data/avatars/.gitkeep
+data_utils/face_tracking/3DMM/*
+data_utils/face_parsing/79999_iter.pth
+
+pretrained
+.DS_Store
+workspace/log_ngp.txt
+.idea
+/models/*
+!/models/put models here.txt
+*.log
+dist
